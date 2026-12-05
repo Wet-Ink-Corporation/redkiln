@@ -158,7 +158,7 @@ jobs:
       # released, such as rk-bench before 0.1.0, is never staged or published.
       - name: Package (cargo xtask package --download --plugin)
         run: cargo xtask package dist/plugins --download --plugin "$PLUGIN"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: claude plugin validate --strict, each packaged plugin
@@ -233,7 +233,7 @@ jobs:
             echo "::error::RELEASE_APP_ID (variable) and RELEASE_APP_PRIVATE_KEY (secret) must be set in the release environment (wi-31aa59)"
             exit 1
           }
-      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app
         with:
           app-id: ${{ vars.RELEASE_APP_ID }}
@@ -257,7 +257,7 @@ jobs:
           cargo xtask marketplace "$RUNNER_TEMP/packages" "$repo"
           git -C "$repo" add -A
           git -C "$repo" status --short
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: claude plugin validate --strict, the assembled marketplace
